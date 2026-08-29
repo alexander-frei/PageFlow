@@ -216,6 +216,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Persist each window's reading position before we quit (views are still live).
         WindowRegistry.shared.flushAllViewState()
 
+        if let tabManager = WindowRegistry.shared.frontmostTabManager() {
+            WorkspaceStore.shared.save(from: tabManager)
+        }
+
         let dirtyEntries = WindowRegistry.shared.allDirtyPDFManagers()
 
         guard let firstDirty = dirtyEntries.first else {

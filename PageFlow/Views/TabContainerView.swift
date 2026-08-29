@@ -107,9 +107,15 @@ struct TabContainerView: View {
         }
         .onAppear {
             tabManager.documentOpenedHandler = { [recentFilesManager] url, isSecurityScoped in
-                recentFilesManager.addRecentFile(url, isSecurityScoped: isSecurityScoped)
+                recentFilesManager.addRecentFile(
+                    url,
+                    isSecurityScoped: isSecurityScoped
+                )
             }
 
+            if let workspace = WorkspaceStore.shared.loadForLaunchOnce() {
+                tabManager.restoreWorkspace(workspace)
+            }
             // Flush any Finder-opened URLs immediately on cold launch
             // (faster than waiting for WindowRegistrarView to mount + async dispatch)
             if let appDelegate = AppDelegate.shared {

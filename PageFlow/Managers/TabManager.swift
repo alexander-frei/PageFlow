@@ -368,6 +368,20 @@ final class TabManager {
         return tabs.first { $0.documentURL?.pageFlowCanonicalDocumentURL == canonicalURL }?.id
     }
 
+    func restoreWorkspace(_ workspace: ResolvedWorkspace) {
+        guard !workspace.tabs.isEmpty else { return }
+
+        for (index, savedTab) in workspace.tabs.enumerated() {
+            openDocument(
+                url: savedTab.url,
+                isSecurityScoped: savedTab.isSecurityScoped,
+                replaceCurrent: index == 0
+            )
+        }
+
+        selectTabByIndex(workspace.activeTabIndex)
+    }
+
     // MARK: - Tab Operations
 
     func createNewTab(with url: URL? = nil, isSecurityScoped: Bool = false) {
