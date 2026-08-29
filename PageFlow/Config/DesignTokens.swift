@@ -17,10 +17,16 @@ struct DesignTokens {
     static let secondaryText = NSColor.secondaryLabelColor
     static let accent = NSColor.controlAccentColor
     static let separator = NSColor.separatorColor
+    // static let viewerBackground = NSColor(
+    //     red: 27.0 / 255.0,
+    //     green: 27.0 / 255.0,
+    //     blue: 27.0 / 255.0,
+    //     alpha: 1.0
+    // )
     static let viewerBackground = NSColor(
-        red: 27.0 / 255.0,
-        green: 27.0 / 255.0,
-        blue: 27.0 / 255.0,
+        red: 225.0 / 255.0,
+        green: 225.0 / 255.0,
+        blue: 225.0 / 255.0,
         alpha: 1.0
     )
 
