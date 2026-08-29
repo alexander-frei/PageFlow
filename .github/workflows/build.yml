@@ -1,0 +1,31 @@
+name: Build PageFlow
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Build
+        run: |
+          xcodebuild \
+            -project PageFlow.xcodeproj \
+            -scheme PageFlow \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Upload app
+        uses: actions/upload-artifact@v4
+        with:
+          name: PageFlow-Debug
+          path: build/Build/Products/Debug/PageFlow.app
