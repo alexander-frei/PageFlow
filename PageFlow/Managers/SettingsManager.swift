@@ -125,7 +125,7 @@ final class SettingsManager {
     // MARK: - Default Presets
 
     static let defaultHighlightPresets: [ColorPreset] = [
-        ColorPreset(name: "Yellow", hex: "#ff00ddba"),
+        ColorPreset(name: "Yellow", hex: "#FFFF00"),
         ColorPreset(name: "Green", hex: "#00B342"),
         ColorPreset(name: "Red", hex: "#D20000"),
         ColorPreset(name: "Blue", hex: "#0072C6")

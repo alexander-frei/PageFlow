@@ -32,7 +32,7 @@ struct DesignTokens {
 
     // MARK: - Annotation Colors
 
-    static let highlightYellow = NSColor(red: 1.0, green: 0.5, blue: 0.0, alpha: 0.5) // #FFFF00 @100%
+    static let highlightYellow = NSColor(red: 1.0, green: 1.0, blue: 0.0, alpha: 1.0) // #FFFF00 @100%
     static let highlightGreen = NSColor(red: 0.0, green: 0.7, blue: 0.258, alpha: 1.0) // #00B342 @100%
     static let highlightRed = NSColor(red: 0.824, green: 0.0, blue: 0.0, alpha: 1.0) // #D20000 @100%
     static let highlightBlue = NSColor(red: 0.0, green: 0.447, blue: 0.776, alpha: 1.0) // #0072C6 @100%
